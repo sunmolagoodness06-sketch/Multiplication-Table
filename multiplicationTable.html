@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplicaltion Table</title>
+</head>
+<body>
+    <input type="number" id="numberInput" placeholder="Enter a number">
+    <input type="number" id="numberInput2" placeholder="Enter a number">
+    <button onclick="generateTable()">Generate Table</button>
+    <p id="pTag"></p>
+</body>
+</html>
+<script>
+    let div = document.getElementById('pTag')
+    let number = document.getElementById('numberInput')
+    let number2 = document.getElementById('numberInput2')
+
+    function generateTable() {    
+     let inputOne = number.value
+     let inputTwo = number2.value
+
+     if (inputOne > inputTwo) {
+        alert('input a lesser number')
+     }else if (inputOne.trim() ==='' || inputTwo.trim()==='') {
+        alert('all fields are mandatory')
+     }else{
+        for( let input = inputOne; input <= inputTwo; input++){
+            for(i= 0; i<=12; i++ ){
+                div.innerHTML += `<p> ${input} * ${i} = ${input*i} </p>`
+            }
+        }
+     }
+
+    }
+
+    
+
+</script>
